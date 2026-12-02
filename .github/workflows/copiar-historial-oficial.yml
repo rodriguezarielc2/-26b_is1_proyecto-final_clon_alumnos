@@ -1,0 +1,26 @@
+name: Copiar historial oficial
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/copiar-historial-oficial.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Copiar ramas y etiquetas de Git
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git clone --bare https://github.com/wichis/26b_is1_proyecto-final.git oficial.git
+          git -C oficial.git push --atomic "https://github.com/${GITHUB_REPOSITORY}.git" 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+          while read -r sha ref; do
+            result=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" "$ref")
+            test "$result" = "$(printf '%s\t%s' "$sha" "$ref")"
+          done < <(git -C oficial.git for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags)
