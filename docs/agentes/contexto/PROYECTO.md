@@ -6,7 +6,7 @@ Proyecto final de Ingeniería de Software I, UAEMex, semestre 2026B. Los seis eq
 
 1. [Repositorio oficial y rama develop](https://github.com/wichis/26b_is1_proyecto-final/tree/develop) e indicaciones más recientes del docente. Consulta los issues [#81](https://github.com/wichis/26b_is1_proyecto-final/issues/81), [#82](https://github.com/wichis/26b_is1_proyecto-final/issues/82), [#83](https://github.com/wichis/26b_is1_proyecto-final/issues/83) y [#84](https://github.com/wichis/26b_is1_proyecto-final/issues/84) junto con [la plantilla del módulo](../../../modulos/m0-NOMBRE_MODULO.template.md).
 2. [README del sistema](../../../README.md), [equipos y módulos](../../../teams-info.md) y [documentos de módulo](../../../modulos/). Verifica sus rutas en la rama actual antes de proponer cambios.
-3. [Formato universal](../../architecture/diagrams/FORMATO_UNIVERSAL.md) y [memoria del grupo](../memoria/MEMORIA.md). La guía recoge requisitos de las fuentes y propuestas que el grupo aún debe resolver.
+3. [Formato universal](../../architecture/diagrams/FORMATO_UNIVERSAL.md) y [memoria del grupo](../memoria/MEMORIA.md). Aplica el formato como estándar de trabajo en el clon y consulta los issues para los requisitos oficiales.
 4. [Historial verificable de aportaciones](../../historial/HISTORIAL.md). Úsalo para rastrear la evolución de una decisión, tarea o archivo.
 
 Las clases 24 y 25 registran la responsabilidad de integrar y revisar en equipo. La rama `develop` del docente es la referencia de evaluación establecida. El repositorio del grupo se usa para continuar el trabajo y preparar cambios. Una entrega por otra liga requiere confirmación del docente.

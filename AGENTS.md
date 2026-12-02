@@ -5,7 +5,7 @@ Apoya a los seis equipos de Ingeniería de Software I en el análisis y la docum
 ## Inicio de cada tarea
 
 1. Lee el [contexto del proyecto](docs/agentes/contexto/PROYECTO.md), la [memoria de decisiones](docs/agentes/memoria/MEMORIA.md) y la [ubicación de los archivos de trabajo](docs/agentes/proyectos/README.md). Confirma la rama, el módulo y los archivos relacionados antes de editar.
-2. Consulta la indicación vigente del docente, la plantilla y los módulos afectados. El [formato universal](docs/architecture/diagrams/FORMATO_UNIVERSAL.md) conserva el estado de propuesta y contiene decisiones pendientes del grupo.
+2. Consulta la indicación vigente del docente, la plantilla y los módulos afectados. El [formato universal](docs/architecture/diagrams/FORMATO_UNIVERSAL.md) es el estándar de trabajo del clon. Aplícalo al organizar, nombrar y revisar archivos.
 3. Abre el procedimiento correspondiente. Si la tarea combina casos, aplica los procedimientos pertinentes en el orden de trabajo.
 
 | Tarea | Procedimiento |

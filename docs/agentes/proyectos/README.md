@@ -7,7 +7,7 @@ Usa [el índice oficial de equipos](../../../teams-info.md) para saber quién pa
 | Contexto, alcance, requisitos y modelos del sistema completo | [README general](../../../README.md) y [arquitectura](../../architecture/) |
 | Documentación de módulos y plantilla vigente | [Módulos](../../../modulos/) |
 | Fuentes y resultados de diagramación | [Diagramas de arquitectura](../../architecture/diagrams/) y las rutas referenciadas en cada módulo |
-| Propuesta para ordenar y homologar la entrega | [Formato universal](../../architecture/diagrams/FORMATO_UNIVERSAL.md) |
+| Estándar para organizar y homologar la documentación | [Formato universal](../../architecture/diagrams/FORMATO_UNIVERSAL.md) |
 | Acuerdos duraderos del grupo | [Memoria](../memoria/MEMORIA.md) |
 | Aportaciones, fechas y fuentes de GitHub | [Historial](../../historial/HISTORIAL.md) |
 

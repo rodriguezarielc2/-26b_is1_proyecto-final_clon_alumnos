@@ -1,22 +1,22 @@
-# Propuesta de formato universal para el proyecto SCE
+# Formato universal
 
-**Estado:** borrador local para revisión; no es todavía un acuerdo de todos los equipos ni un cambio integrado en el repositorio oficial.  
+**Aplicación:** estándar de trabajo para los seis equipos en el `develop` del clon.  
 **Corte revisado:** 30 de noviembre de 2026, rama develop, commit 38c99499b498fc1f067bfe489e6d628b3cbe34b7.  
-**Destino sugerido si se aprueba:** docs/architecture/diagrams/FORMATO_UNIVERSAL.md.
+**Ubicación:** `docs/architecture/diagrams/FORMATO_UNIVERSAL.md`.
 
 ## Propósito y fuentes
 
-La guía propone una sola forma de organizar, nombrar, presentar y revisar los documentos y diagramas de todos los módulos. La meta es que el repositorio se lea como un sistema integrado y que cada equipo pueda explicar la relación de su módulo con el sistema completo.
+Este formato establece cómo organizar, nombrar, presentar y revisar los documentos y diagramas de todos los módulos. La meta es que el repositorio se lea como un sistema integrado y que cada equipo pueda explicar la relación de su módulo con el sistema completo.
 
 Se consultaron los issues oficiales [#81](https://github.com/wichis/26b_is1_proyecto-final/issues/81), [#82](https://github.com/wichis/26b_is1_proyecto-final/issues/82), [#83](https://github.com/wichis/26b_is1_proyecto-final/issues/83) y [#84](https://github.com/wichis/26b_is1_proyecto-final/issues/84). También se revisaron el README, la plantilla de módulos, los archivos de `develop`, las notas del proyecto y el estilo aplicado al módulo Profesores.
 
 | Etiqueta | Significado |
 |---|---|
 | **Requisito oficial** | Está escrito en un issue vigente del repositorio. |
-| **Propuesta de equipo** | Sirve para coordinar, pero requiere acuerdo del grupo. |
+| **Estándar del grupo** | Criterio de trabajo que se aplica en el clon. |
 | **Pendiente** | Las fuentes disponibles no fijan una decisión única. |
 
-Las instrucciones más recientes de los issues rigen la organización, las extensiones y la integración. Las notas y pautas del proyecto aportan contexto para las propuestas de trabajo.
+Las instrucciones más recientes de los issues rigen la organización, las extensiones y la integración. Los criterios específicos del grupo complementan los lineamientos oficiales en el clon.
 
 ## 1. Estructura común
 
@@ -43,15 +43,13 @@ docs/
 | docs/modulos/ | Documento principal de cada módulo basado en la plantilla oficial. |
 | nivel-0-contexto/ | Vistas integradas del sistema completo. |
 | nivel-1-modulos/ | Diagramas de módulos individuales. |
-| nivel-2-especiales/ | Diagramas que no corresponden a una vista de nivel 0 ni a un módulo aislado. La clasificación de ER y del modelo general de clases aquí es una propuesta pendiente de confirmar. |
-
-El issue #82 fija las carpetas, pero no especifica todos los tipos de diagrama que deben quedar en nivel-2-especiales. La ubicación de los modelos ER y de clases generales se propone aquí para revisión.
+| nivel-2-especiales/ | Diagramas que no corresponden a una vista de nivel 0 ni a un módulo aislado. Incluye el modelo entidad-relación y el diagrama de clases integrado del sistema. |
 
 ## 2. README general y documentos de módulo
 
 **Requisito oficial:** el issue #81 limita el README raíz a información de nivel 0, pide completar sus secciones y no permite diagramas específicos de un solo equipo.
 
-El README raíz debe explicar el sistema de control escolar como un todo. Se proponen estas secciones generales:
+Para futuras ediciones del README raíz, organiza la información del sistema de control escolar en los siguientes apartados.
 
 - Introducción y contexto.
 - Problemas y oportunidades que atiende el sistema.
@@ -62,7 +60,7 @@ El README raíz debe explicar el sistema de control escolar como un todo. Se pro
 - Índice de módulos que sirva como navegación.
 - Abreviaturas y nomenclatura compartidas.
 
-El índice debe conducir a los documentos de módulo sin convertir el README en una suma de descripciones o diagramas particulares. Confirmar con la persona responsable cómo interpretar el índice bajo la indicación de “solo nivel 0”.
+El índice enlaza los documentos de los módulos. Sus descripciones y diagramas particulares se desarrollan en la documentación de cada módulo.
 
 Cada documento de módulo debe quedar en docs/modulos/ y conservar la organización de la plantilla oficial: resumen; objetivo y alcance; requerimientos funcionales; actores; diagramas; glosario y abreviaturas; requerimientos no funcionales. Si hacen falta fichas complementarias, el documento principal debe enlazarlas. En cada módulo se recomienda documentar el dato principal, sus metadatos y las reglas aplicables, incluidos los permisos cuando correspondan.
 
@@ -70,9 +68,9 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 
 ## 3. Identificadores y nombres de módulo
 
-**Propuesta de equipo:** reutilizar el orden en que #82 enumera los módulos y asignar identificadores M1–M9, sin ceros iniciales. La numeración todavía requiere acuerdo de los equipos.
+**Estándar del grupo.** Usar los identificadores M1–M9, sin ceros iniciales, según el orden de los módulos en el issue #82. Al migrar archivos existentes, actualizar en el mismo cambio las rutas y referencias afectadas.
 
-| ID propuesto | Módulo | Nombre propuesto del archivo principal |
+| ID | Módulo | Nombre del archivo principal |
 |---|---|---|
 | M1 | Alumnos | m1_alumnos.md |
 | M2 | Inscripciones | m2_inscripciones.md |
@@ -84,9 +82,9 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 | M8 | Catálogo de exámenes | m8_catalogo_examenes.md |
 | M9 | Periodo | m9_periodo.md |
 
-En títulos, requerimientos, tablas, enlaces y diagramas se debe conservar el mismo ID y nombre. Se propone usar minúsculas y guion bajo en archivos, sin espacios ni caracteres invisibles. Los rótulos visibles pueden conservar tildes.
+En títulos, requerimientos, tablas, enlaces y diagramas se debe conservar el mismo ID y nombre. Usar minúsculas y guion bajo en los archivos principales de módulo, sin espacios ni caracteres invisibles. Los rótulos visibles pueden conservar tildes.
 
-La autenticación puede mantenerse como componente transversal llamado auth, sin asignarle M1–M9 hasta que el grupo acuerde su relación con Alumnos y los demás módulos.
+Documentar la autenticación como componente transversal `auth`. Su relación con Alumnos y los demás módulos se detalla en la documentación correspondiente.
 
 ## 4. Extensiones permitidas
 
@@ -99,7 +97,7 @@ La autenticación puede mantenerse como componente transversal llamado auth, sin
 
 El ejemplo de árbol del issue #82 conserva .uml, pero el issue #83 posterior fija las extensiones permitidas. Al renombrar, se conserva el nombre base de la fuente y se cambia la extensión a .wsd.
 
-La fuente .wsd debe ser la versión editable de referencia. El Markdown enlaza la fuente e inserta la imagen renderizada. Se propone evitar duplicar el código completo del diagrama dentro del Markdown.
+La fuente .wsd debe ser la versión editable de referencia. El Markdown enlaza la fuente e inserta la imagen renderizada. Mantener el código completo del diagrama en el archivo fuente.
 
 ## 5. Nomenclatura y cantidad de diagramas
 
@@ -114,11 +112,11 @@ El issue #82 define prefijos por nivel, módulo y tipo de diagrama. Estos ejempl
 | DCL, clases | Uno por módulo, según el árbol de #82 | n1-m3-profesores-dcl.wsd y n1-m3-profesores-dcl.png |
 | DES, tipo ejemplificado como des-<concepto> | El ejemplo de #82 indica al menos uno; confirmar expansión y alcance | n1-m3-profesores-des-perfil-docente.wsd y n1-m3-profesores-des-perfil-docente.png |
 
-Se conserva DES como aparece en el ejemplo. No se propone expandir la sigla hasta confirmar qué representa exactamente.
+Conservar la sigla DES del ejemplo de #82. Su significado y alcance están por confirmar.
 
-Hay una contradicción que se debe corregir al actualizar la plantilla: modulos/m0-NOMBRE_MODULO.template.md indica un DCO por caso de uso, mientras el árbol de #82 indica un DCO por módulo. Esta guía toma el árbol de #82 como referencia y propone un DCO por módulo. La plantilla debe actualizarse antes de que los equipos la usen como referencia.
+Entregar un DCO por módulo, siguiendo el árbol de #82. La plantilla `modulos/m0-NOMBRE_MODULO.template.md` aún indica uno por caso de uso. Aplicar este formato para la cantidad de DCO hasta que se actualice la plantilla.
 
-Además de los diagramas de clases por módulo, se propone una vista integrada del sistema para mostrar relaciones entre módulos. La guía propone ubicarla en `nivel-2-especiales`. El nombre y la ubicación quedan por confirmar con quien consolide la arquitectura.
+Además de los diagramas de clases por módulo, incluir una vista integrada del sistema en `nivel-2-especiales` para mostrar las relaciones entre módulos.
 
 ## 6. Formato de Markdown
 
@@ -148,7 +146,7 @@ El diagrama presenta los actores y objetivos que atienden dentro del módulo.
 
 ## 7. Estilo visual común de PlantUML
 
-**Requisito oficial:** el issue #84 rechaza el formato gris predeterminado y pide homologar colores, componentes y conceptos. La paleta azul clara con acentos amarillos se tomó de la propuesta local de M3 Profesores; falta acordarla como estándar de todos los equipos.
+**Requisito oficial:** el issue #84 rechaza el formato gris predeterminado y pide homologar colores, componentes y conceptos. El estándar del grupo usa una paleta azul clara con acentos amarillos para todos los módulos.
 
 | Uso | Color |
 |---|---|
@@ -161,7 +159,7 @@ El diagrama presenta los actores y objetivos que atienden dentro del módulo.
 | Texto | #243B53 |
 | Líneas secundarias | #8BA7C2 |
 
-Bloque inicial propuesto para reutilizar y adaptar a cada tipo de diagrama:
+Usar este bloque como base y adaptarlo a cada tipo de diagrama.
 
 ~~~plantuml
 @startuml
@@ -236,7 +234,7 @@ El issue #84 pide revisar las referencias. Antes de integrar:
 
 **Requisito oficial:** el issue #83 indica integrar directamente en develop, sin necesidad de PR, y deja la responsabilidad de no corromper el proyecto en los equipos.
 
-**Propuesta operativa de equipo:** actualizar develop antes de empezar y antes de integrar; trabajar principalmente en el módulo propio; coordinar los cambios al README con una persona responsable; y usar la cuenta personal de GitHub para que quede registrada la contribución de cada integrante. Estos acuerdos no asignan automáticamente a una persona como responsable del README.
+**Estándar del grupo.** Actualizar `develop` antes de empezar y antes de integrar. Trabajar en los módulos del encargo, coordinar los cambios al README con los equipos afectados y usar cuentas personales de GitHub para registrar cada contribución.
 
 Cuando una decisión compartida cambie un actor, dato, permiso o término, revisar los módulos afectados y sus diagramas antes de integrar.
 
@@ -261,17 +259,14 @@ También se observó que docs/architecture/diagrams/ sigue plano, no existe docs
 
 La carpeta de diagramas contiene nombres mezclados. Por ejemplo, su README enlaza Diagrama_De_Herencia.png, mientras el árbol contiene Diagrama _De_Herencia.png con un espacio adicional. Es un ejemplo concreto de por qué se debe validar el destino real de cada referencia.
 
-## 12. Decisiones por cerrar antes de declararlo estándar
+## 12. Pendientes de aplicación
 
-| Tema | Estado |
+| Tema | Pendiente |
 |---|---|
-| Numeración M1–M9 según el orden de #82 | Propuesta; requiere acuerdo y actualización coordinada de nombres y enlaces. |
-| Paleta azul clara y amarilla | Propuesta probada localmente en M3; requiere acuerdo común. |
-| Ubicación del modelo ER y de clases integrado | Propuesta para nivel-2-especiales; confirmar con quien consolide la arquitectura. |
-| Significado y cantidad de diagramas DES | #82 muestra al menos uno, pero falta confirmar qué representa DES. |
-| Cantidad de DCO en la plantilla | #82 indica uno por módulo; la plantilla vigente dice uno por caso de uso. Actualizarla para eliminar el conflicto. |
-| Responsable del README y de la consolidación general | Pendiente de asignación por el grupo. |
-| Ubicación oficial de esta guía | Se propone docs/architecture/diagrams/FORMATO_UNIVERSAL.md; confirmar con la persona responsable. |
+| Migración de archivos existentes | Aplicar los IDs, las rutas y los nombres en los módulos que se actualicen. Verificar sus enlaces y referencias cruzadas. |
+| Diagramas DES | Confirmar con el docente el significado, el alcance y la cantidad esperada. |
+| Plantilla de módulo | Actualizar la cantidad de DCO a uno por módulo, conforme a #82. |
+| Coordinación del README y de la consolidación general | Definir con el grupo quién coordina esos cambios. |
 
 ## Fuentes consultadas
 
