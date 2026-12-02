@@ -8,16 +8,15 @@
 
 La guía propone una sola forma de organizar, nombrar, presentar y revisar los documentos y diagramas de todos los módulos. La meta es que el repositorio se lea como un sistema integrado y que cada equipo pueda explicar la relación de su módulo con el sistema completo.
 
-Se revisaron los issues oficiales [#81](https://github.com/wichis/26b_is1_proyecto-final/issues/81), [#82](https://github.com/wichis/26b_is1_proyecto-final/issues/82), [#83](https://github.com/wichis/26b_is1_proyecto-final/issues/83) y [#84](https://github.com/wichis/26b_is1_proyecto-final/issues/84); el README, la plantilla actual de módulos y los archivos de develop; las clases 13–25 relacionadas con el proyecto; las memorias locales; y el estilo aplicado localmente al módulo Profesores.
+Se consultaron los issues oficiales [#81](https://github.com/wichis/26b_is1_proyecto-final/issues/81), [#82](https://github.com/wichis/26b_is1_proyecto-final/issues/82), [#83](https://github.com/wichis/26b_is1_proyecto-final/issues/83) y [#84](https://github.com/wichis/26b_is1_proyecto-final/issues/84). También se revisaron el README, la plantilla de módulos, los archivos de `develop`, las notas del proyecto y el estilo aplicado al módulo Profesores.
 
 | Etiqueta | Significado |
 |---|---|
 | **Requisito oficial** | Está escrito en un issue vigente del repositorio. |
-| **Indicación de clase** | Resume una explicación docente sobre el proyecto. |
 | **Propuesta de equipo** | Sirve para coordinar, pero requiere acuerdo del grupo. |
 | **Pendiente** | Las fuentes disponibles no fijan una decisión única. |
 
-Las instrucciones más recientes de los issues rigen la organización, las extensiones y la integración. Las clases explican el propósito del análisis y los modelos. Las memorias y pautas locales son antecedentes de trabajo, no instrucciones oficiales.
+Las instrucciones más recientes de los issues rigen la organización, las extensiones y la integración. Las notas y pautas del proyecto aportan contexto para las propuestas de trabajo.
 
 ## 1. Estructura común
 
@@ -65,7 +64,7 @@ El README raíz debe explicar el sistema de control escolar como un todo. Se pro
 
 El índice debe conducir a los documentos de módulo sin convertir el README en una suma de descripciones o diagramas particulares. Confirmar con la persona responsable cómo interpretar el índice bajo la indicación de “solo nivel 0”.
 
-Cada documento de módulo debe quedar en docs/modulos/ y conservar la organización de la plantilla oficial: resumen; objetivo y alcance; requerimientos funcionales; actores; diagramas; glosario y abreviaturas; requerimientos no funcionales. Si hacen falta fichas complementarias, el documento principal debe enlazarlas.
+Cada documento de módulo debe quedar en docs/modulos/ y conservar la organización de la plantilla oficial: resumen; objetivo y alcance; requerimientos funcionales; actores; diagramas; glosario y abreviaturas; requerimientos no funcionales. Si hacen falta fichas complementarias, el documento principal debe enlazarlas. En cada módulo se recomienda documentar el dato principal, sus metadatos y las reglas aplicables, incluidos los permisos cuando correspondan.
 
 La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar, debe moverse o copiarse a docs/modulos/ y reconciliarse con las cantidades de diagramas más recientes.
 
@@ -111,21 +110,21 @@ El issue #82 define prefijos por nivel, módulo y tipo de diagrama. Estos ejempl
 | DCU, casos de uso | Uno por módulo | n1-m3-profesores-dcu.wsd y n1-m3-profesores-dcu.png |
 | DAC, actividades | Uno por caso de uso | n1-m3-profesores-dac-cu01.wsd y n1-m3-profesores-dac-cu01.png |
 | DSE, secuencia | Uno por caso de uso | n1-m3-profesores-dse-cu01.wsd y n1-m3-profesores-dse-cu01.png |
-| DCO, componentes | Uno por módulo, según el árbol de #82 y la aclaración del 25 de noviembre | n1-m3-profesores-dco.wsd y n1-m3-profesores-dco.png |
-| DCL, clases | Uno por módulo en #82; la clase 24 también explica la integración de una vista general | n1-m3-profesores-dcl.wsd y n1-m3-profesores-dcl.png |
+| DCO, componentes | Uno por módulo, según el árbol de #82 | n1-m3-profesores-dco.wsd y n1-m3-profesores-dco.png |
+| DCL, clases | Uno por módulo, según el árbol de #82 | n1-m3-profesores-dcl.wsd y n1-m3-profesores-dcl.png |
 | DES, tipo ejemplificado como des-<concepto> | El ejemplo de #82 indica al menos uno; confirmar expansión y alcance | n1-m3-profesores-des-perfil-docente.wsd y n1-m3-profesores-des-perfil-docente.png |
 
 Se conserva DES como aparece en el ejemplo. No se propone expandir la sigla hasta confirmar qué representa exactamente.
 
-Hay una contradicción que se debe corregir al actualizar la plantilla: modulos/m0-NOMBRE_MODULO.template.md indica un DCO por caso de uso, mientras el árbol de #82 indica un DCO por módulo. La interpretación de trabajo de esta guía es un DCO por módulo, respaldada por el issue más reciente y por la aclaración de equipo del 25 de noviembre. La plantilla debe actualizarse antes de que los equipos la usen como referencia.
+Hay una contradicción que se debe corregir al actualizar la plantilla: modulos/m0-NOMBRE_MODULO.template.md indica un DCO por caso de uso, mientras el árbol de #82 indica un DCO por módulo. Esta guía toma el árbol de #82 como referencia y propone un DCO por módulo. La plantilla debe actualizarse antes de que los equipos la usen como referencia.
 
-La clase 24 distingue los diagramas de clases de cada módulo de una vista de clases integrada del sistema. Se propone mantener esa vista fuera del README raíz y clasificarla en nivel-2-especiales; falta confirmar el nombre y la ubicación con quien consolide la arquitectura.
+Además de los diagramas de clases por módulo, se propone una vista integrada del sistema para mostrar relaciones entre módulos. La guía propone ubicarla en `nivel-2-especiales`. El nombre y la ubicación quedan por confirmar con quien consolide la arquitectura.
 
 ## 6. Formato de Markdown
 
 **Requisito oficial:** el issue #84 solicita homogeneidad en diagramas y archivos Markdown, presentación avanzada y referencias funcionales.
 
-**Indicación de clase:** la clase 23 pide homogeneidad en títulos, énfasis, código, imágenes y estructura. La clase 24 pide homologar los nombres de actores y conceptos entre requisitos y diagramas.
+Mantener criterios comunes de títulos, énfasis, código, imágenes y estructura. Usar los mismos nombres para actores y conceptos en requisitos, casos de uso y diagramas.
 
 - Un título principal por archivo y encabezados en orden.
 - Redacción clara, con una idea por párrafo.
@@ -286,16 +285,3 @@ La carpeta de diagramas contiene nombres mezclados. Por ejemplo, su README enlaz
 - [Plantilla actual de módulo](https://github.com/wichis/26b_is1_proyecto-final/blob/develop/modulos/m0-NOMBRE_MODULO.template.md).
 - [Módulo Profesores en develop](https://github.com/wichis/26b_is1_proyecto-final/blob/develop/modulos/m3_profesores.md).
 - [README actual de diagramas](https://github.com/wichis/26b_is1_proyecto-final/blob/develop/docs/architecture/diagrams/README.md).
-
-### Clases relacionadas
-
-- Clase 13, 2 de octubre: el sistema final debe ser homogéneo; los integrantes deben conocer el sistema completo y sus interacciones.
-- Clase 14, 7 de octubre: coordinar commits e integraciones y entregar cambios sin errores.
-- Clases 17–19, 21–30 de octubre: propósito y uso de diagramas de contexto, casos de uso, componentes, clases, secuencia y actividades.
-- Clase 21, 11 de noviembre: niveles de lo general a lo particular y profundidad máxima de nivel 2.
-- Clase 22, 13 de noviembre: documentar datos, metadatos, condiciones y reglas por módulo; considerar autorizaciones y permisos.
-- Clase 23, 18 de noviembre: homogeneidad de títulos, énfasis, código, imágenes y estructura Markdown.
-- Clase 24, 25 de noviembre: homologar términos entre casos de uso y diagramas; integrar aportaciones en una vista completa del sistema.
-- Clase 25, 27 de noviembre: presentar el documento de GitHub, cuidar la calidad de los archivos de texto y asumir responsabilidad colectiva al integrar.
-
-Las pautas y el plan locales se revisaron como antecedentes. Algunas instrucciones suyas, como el flujo de PR y la fecha del 20 de noviembre, ya no corresponden a la entrega vigente del issue #83.
